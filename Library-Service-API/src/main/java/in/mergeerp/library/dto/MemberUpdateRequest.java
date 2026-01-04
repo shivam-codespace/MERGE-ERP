@@ -1,0 +1,55 @@
+package in.mergeerp.library.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Pattern;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class MemberUpdateRequest {
+
+    private String fullName;
+
+    @Email(message = "Invalid email format")
+    private String email;
+
+    @Pattern(regexp = "^[0-9]{10}$", message = "Mobile must be 10 digits")
+    private String mobile;
+
+    // Manual Builder
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static class Builder {
+        private String fullName;
+        private String email;
+        private String mobile;
+
+        public Builder fullName(String fullName) {
+            this.fullName = fullName;
+            return this;
+        }
+
+        public Builder email(String email) {
+            this.email = email;
+            return this;
+        }
+
+        public Builder mobile(String mobile) {
+            this.mobile = mobile;
+            return this;
+        }
+
+        public MemberUpdateRequest build() {
+            MemberUpdateRequest request = new MemberUpdateRequest();
+            request.fullName = this.fullName;
+            request.email = this.email;
+            request.mobile = this.mobile;
+            return request;
+        }
+    }
+}

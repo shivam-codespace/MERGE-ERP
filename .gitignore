@@ -1,0 +1,11 @@
+# Maven
+target/
+*.jar
+
+# IDE
+.metadata/
+*.log
+
+# Secrets
+*.json
+firebase/
